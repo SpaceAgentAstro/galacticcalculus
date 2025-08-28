@@ -1,5 +1,5 @@
 import { users, placementResults, learningProgress, quizStats, topicStats, type User, type InsertUser, type PlacementResult, type InsertPlacementResult, type LearningProgress, type InsertLearningProgress, type QuizStat, type InsertQuizStat, type TopicStat, type InsertTopicStat } from "../shared/schema";
-import { db } from "./db";
+import { db } from "../server/db";
 import { eq, desc, and } from "drizzle-orm";
 
 export interface IStorage {
