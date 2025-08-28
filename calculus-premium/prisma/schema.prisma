@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String         @id @default(cuid())
+  email          String         @unique
+  name           String?
+  passwordHash   String
+  role           UserRole       @default(USER)
+  subscription   Subscription?
+  attempts       Attempt[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Subscription {
+  id           String      @id @default(cuid())
+  user         User        @relation(fields: [userId], references: [id])
+  userId       String      @unique
+  status       SubStatus   @default(FREE)
+  tier         SubTier     @default(FREE)
+  validUntil   DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Lesson {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  category    LessonCat
+  contentMd   String
+  premiumOnly Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model QuizQuestion {
+  id          String   @id @default(cuid())
+  topic       LessonCat
+  prompt      String
+  choicesJson String   // JSON string array
+  answerIndex Int
+  premiumOnly Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Attempt {
+  id            String        @id @default(cuid())
+  user          User?         @relation(fields: [userId], references: [id])
+  userId        String?
+  topic         LessonCat
+  questionIds   String        // comma-separated for simplicity
+  selectedJson  String        // JSON array of selected indices
+  score         Int
+  total         Int
+  createdAt     DateTime      @default(now())
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum LessonCat {
+  DIFFERENTIATION
+  INTEGRATION
+  MIXED
+}
+
+enum SubStatus {
+  FREE
+  ACTIVE
+  CANCELED
+  EXPIRED
+}
+
+enum SubTier {
+  FREE
+  PREMIUM
+}

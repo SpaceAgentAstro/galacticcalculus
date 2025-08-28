@@ -1,0 +1,17 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/attempt/route": "app/api/attempt/route.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/api/register/route": "app/api/register/route.js",
+  "/api/seed/route": "app/api/seed/route.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js",
+  "/page": "app/page.js",
+  "/progress/page": "app/progress/page.js",
+  "/quiz/page": "app/quiz/page.js",
+  "/upgrade/page": "app/upgrade/page.js",
+  "/(learn)/learn/differentiation/page": "app/(learn)/learn/differentiation/page.js",
+  "/(learn)/learn/integration/page": "app/(learn)/learn/integration/page.js",
+  "/(learn)/learn/page": "app/(learn)/learn/page.js",
+  "/(learn)/learn/premium/page": "app/(learn)/learn/premium/page.js"
+}
