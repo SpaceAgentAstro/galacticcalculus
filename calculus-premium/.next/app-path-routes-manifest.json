@@ -1,0 +1,17 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/attempt/route": "/api/attempt",
+  "/api/auth/[...nextauth]/route": "/api/auth/[...nextauth]",
+  "/api/register/route": "/api/register",
+  "/api/seed/route": "/api/seed",
+  "/(auth)/login/page": "/login",
+  "/(auth)/register/page": "/register",
+  "/page": "/",
+  "/progress/page": "/progress",
+  "/quiz/page": "/quiz",
+  "/upgrade/page": "/upgrade",
+  "/(learn)/learn/differentiation/page": "/learn/differentiation",
+  "/(learn)/learn/integration/page": "/learn/integration",
+  "/(learn)/learn/page": "/learn",
+  "/(learn)/learn/premium/page": "/learn/premium"
+}

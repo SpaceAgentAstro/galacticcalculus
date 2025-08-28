@@ -1,0 +1,1 @@
+self.__RSC_SERVER_MANIFEST="{\"node\":{\"40326b336377b2286039859a0af3d0813ea0370926\":{\"workers\":{\"app/upgrade/page\":{\"moduleId\":\"47893\",\"async\":false}},\"layer\":{\"app/upgrade/page\":\"rsc\"},\"filename\":\"app/upgrade/page.tsx\",\"exportedName\":\"$$RSC_SERVER_ACTION_0\"}},\"edge\":{},\"encryptionKey\":\"process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY\"}"
